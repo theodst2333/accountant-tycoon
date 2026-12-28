@@ -145,3 +145,30 @@ nav button { min-width: 0; padding: 9px 0; font-size: 0.68rem; }
 .hand { display: flex; justify-content: center; gap: 6px; min-height: 66px; margin: 8px 0; flex-wrap: wrap; }
 .card { width: 44px; height: 62px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 1.4rem; font-weight: 900; line-height: 62px; }
 @media (prefers-reduced-motion: reduce) { .wheel { transition: none; } }
+
+.coach { position: absolute; z-index: 1; left: 10px; right: 10px; top: 6px; padding: 10px 14px; border-radius: 16px; background: var(--card); border: 3px solid var(--gold); box-shadow: 0 8px 24px #0004; }
+.coach strong { display: block; }
+.coach small { float: right; font-weight: 800; opacity: 0.6; }
+.coach p { font-size: 0.9rem; }
+.coach button { margin-top: 6px; border-radius: 10px; }
+.coach .next { padding: 8px 16px; background: var(--gold); margin-right: 8px; }
+.coach .skip { padding: 4px 0; background: none; font-size: 0.75rem; text-decoration: underline; opacity: 0.7; }
+.spot { outline: 4px solid var(--gold); outline-offset: -2px; animation: spot 0.7s ease-in-out infinite alternate; }
+@keyframes spot { to { outline-color: #ff7a1a; } }
+.ticket.help { max-height: 100%; overflow-y: auto; text-align: left; }
+.help h3 { margin: 10px 0 2px; font-size: 0.95rem; }
+.help .row { justify-content: center; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
+
+#guide { margin-top: 8px; padding: 7px 10px; border-radius: 12px; background: #fff; border-left: 6px solid #3a86ff; font-size: 0.85rem; font-weight: 700; }
+#guide.urgent { background: #ffe3e0; border-left-color: #d62828; }
+.pointed, .spot { position: relative; }
+.row.pointed, .row.spot { box-shadow: inset 0 0 0 3px #3a86ff; }
+.row.pointed::after, .row.spot::after, nav .pointed::after, nav .spot::after, #goal.pointed::after {
+  position: absolute; pointer-events: none; font-size: 1.6rem; animation: nudge 0.5s ease-in-out infinite alternate;
+}
+.row.pointed::after, .row.spot::after { content: '👉'; right: 96px; top: 50%; margin-top: -1.1rem; }
+nav .pointed::after, nav .spot::after { content: '👇'; left: 50%; top: -1.8rem; margin-left: -0.8rem; }
+#goal.pointed::after { content: '👈'; right: 4px; top: 4px; }
+@keyframes nudge { to { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .pointed::after, .spot::after { animation: none !important; } }
