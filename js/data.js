@@ -10,6 +10,13 @@
     { id: 'regional', name: 'Bureau régional', cost: 3.3e8, rate: 95000, text: 'Avec une plante verte que quelqu\'un arrose.' },
     { id: 'national', name: 'Réseau national', cost: 5.1e9, rate: 6e5, text: 'La même moquette de Lille à Nice.' },
     { id: 'mondial', name: 'Filiale internationale', cost: 7.5e10, rate: 4e6, text: 'Il fait toujours jour quelque part pour un bilan.' },
+    { id: 'continent', name: 'Siège continental', cost: 1.2e12, rate: 2.4e7, text: 'Un étage par fuseau horaire.' },
+    { id: 'satellite', name: 'Satellite comptable', cost: 2e13, rate: 1.5e8, text: 'Il voit les tickets de caisse depuis l\'espace.' },
+    { id: 'usine', name: 'Usine à bilans', cost: 4e14, rate: 1e9, text: 'Des bilans à la chaîne, encore tièdes.' },
+    { id: 'orbite', name: 'Station orbitale', cost: 9e15, rate: 7e9, text: 'En apesanteur, les actifs et les passifs s\'équilibrent seuls.' },
+    { id: 'mars', name: 'Cabinet martien', cost: 2e17, rate: 5e10, text: 'Aucun contrôleur à moins de 55 millions de kilomètres.' },
+    { id: 'quantique', name: 'Ordinateur quantique', cost: 6e18, rate: 4e11, text: 'Le compte est à la fois juste et faux.' },
+    { id: 'temps', name: 'Bureau temporel', cost: 2e20, rate: 3.5e12, text: 'Il rend la liasse avant qu\'on la demande.' },
   ];
 
   // Les spécialisations (keep) survivent à une fusion.
@@ -22,6 +29,15 @@
     { id: 'clavier', name: 'Raccourcis clavier', cost: 3e4, click: 3, text: 'Clic ×3.' },
     { id: 'ocr', name: 'Lecture automatique des factures', cost: 8e5, all: 1.5, text: 'Production ×1,5.' },
     { id: 'ia', name: 'Assistant IA', cost: 1.5e8, all: 2, text: 'Production ×2. Il demande quand même le justificatif.' },
+    { id: 'qualite', name: 'Label qualité', cost: 4e9, all: 1.5, text: 'Production ×1,5.' },
+    { id: 'gants', name: 'Gants de frappe', cost: 6e10, click: 5, text: 'Clic ×5.' },
+    { id: 'academie', name: 'Académie maison', cost: 8e11, all: 2, text: 'Production ×2.' },
+    { id: 'predictif', name: 'Comptabilité prédictive', cost: 3e13, all: 2, text: 'Production ×2.' },
+    { id: 'doigt', name: 'Doigt d\'or', cost: 5e14, click: 10, text: 'Clic ×10.' },
+    { id: 'marque', name: 'Marque mondiale', cost: 7e15, all: 2, text: 'Production ×2.' },
+    { id: 'blockchain', name: 'Registre infalsifiable', cost: 3e17, all: 2, text: 'Production ×2.' },
+    { id: 'telepathie', name: 'Saisie par la pensée', cost: 8e18, all: 3, text: 'Production ×3.' },
+    { id: 'infini', name: 'Tableur infini', cost: 5e20, all: 3, text: 'Production ×3.' },
   ];
 
   const ranks = [
@@ -33,6 +49,11 @@
     [2.5e8, 'Groupe régional'],
     [2e10, 'CEO d\'un cabinet national'],
     [1e13, 'CEO du premier cabinet mondial'],
+    [1e15, 'Magnat de la comptabilité'],
+    [1e17, 'Conseiller des chefs d\'État'],
+    [1e19, 'Gardien de la TVA mondiale'],
+    [1e21, 'Cabinet interplanétaire'],
+    [1e23, 'Légende du chiffre'],
   ];
 
   const clients = [
@@ -56,6 +77,7 @@
     OFFLINE_CAP_SECONDS: 8 * 3600,
     PRESTIGE_UNIT: 1e6,
     PRESTIGE_BONUS: 0.05,
+    COUNTRY_GROWTH: 8,
     CLIENT_CLICKS: 50,
     CLIENT_SECONDS: 90,
   };

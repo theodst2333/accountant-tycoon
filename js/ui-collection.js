@@ -18,6 +18,7 @@
       item,
       ...row(panel, () => {
         set(OFFICE.buyItem(firm(), kind, item.id));
+        api.emit({ type: 'buy', kind });
         FX.play('buy');
         if (kind !== 'decor') FX.confetti();
       }),
@@ -40,7 +41,7 @@
     const rivalRows = shop(empire, 'rivals');
     const mergeNote = heading(empire, '');
     const mergeRow = row(empire, () => {
-      const country = CONTENT.countries[firm().merges];
+      const country = firm().run >= ENGINE.countryGoal(firm()) ? CONTENT.countries[firm().merges] : null;
       const reward = country ? ` Tu ouvres : ${country.name}.` : '';
       if (!window.confirm(`Fusionner ? Argent, équipe, outils et rachats repartent de zéro. Clients, décoration et pôles restent.${reward}`)) return;
       set(ENGINE.merge(firm()));
@@ -71,17 +72,20 @@
 
     function renderEmpire(state) {
       const gain = ENGINE.prestigeGain(state);
-      mergeNote.textContent = `Bonus de fusion : ${percent(state.prestige * DATA.PRESTIGE_BONUS)}.`;
+      mergeNote.textContent = `Bonus de fusion : ${percent(ENGINE.prestigeBonus(state.prestige))}.`;
       mergeRow.title.textContent = 'Fusionner le cabinet';
       mergeRow.text.textContent = gain > 0 ? 'Repartir de zéro, en plus fort.' : `Possible à partir de ${euros(DATA.PRESTIGE_UNIT)} gagnés.`;
-      mergeRow.price.textContent = percent(gain * DATA.PRESTIGE_BONUS);
+      mergeRow.price.textContent = percent(ENGINE.prestigeBonus(state.prestige + gain) - ENGINE.prestigeBonus(state.prestige));
       mergeRow.button.disabled = gain < 1;
       countryRows.forEach(({ country, button, title, text, price }, index) => {
         const open = index < state.merges;
         button.disabled = true;
         button.classList.toggle('active', open);
         title.textContent = open || index === state.merges ? country.name : '???';
-        text.textContent = open ? `${bonusText(country.bonus)}. ${country.text}` : 'Fusionne pour ouvrir.';
+        const goal = index === state.merges
+          ? `Fusionne après avoir gagné ${euros(ENGINE.countryGoal(state))} (tu en es à ${euros(state.run)}).`
+          : 'Ouvre d\'abord le pays précédent.';
+        text.textContent = open ? `${bonusText(country.bonus)}. ${country.text}` : goal;
         price.textContent = open ? 'Ouvert' : 'Fermé';
       });
     }

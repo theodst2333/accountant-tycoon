@@ -26,6 +26,7 @@
     const investRows = RISK.INVESTMENTS.map((type) => {
       const entry = row(panel, () => {
         api.update(RISK.invest(api.game(), type.id, share, Math.random));
+        api.emit({ type: 'invest' });
         api.persist();
         FX.play('buy');
       });
@@ -67,6 +68,7 @@
         onclick: () => {
           const played = RISK.spin(api.game(), bet, share, Math.random);
           api.update(played.game);
+          api.emit({ type: 'casino' });
           api.persist();
           bets.forEach((button) => Object.assign(button, { disabled: true }));
           result.textContent = 'Rien ne va plus…';
@@ -122,6 +124,7 @@
       function offerDeal() {
         const next = button('Distribuer', () => {
           api.update(RISK.deal(api.game(), share, Math.random));
+          api.emit({ type: 'casino' });
           api.persist();
           result.textContent = '';
           const { hand } = api.game().firm;

@@ -23,7 +23,7 @@
     ['Le principe', 'Tu touches des boutons pour gagner de l\'argent, que tu réinvestis pour en gagner plus. C\'est ce qu\'on appelle un jeu « clicker » ou « idle ».'],
     ['Les études', 'Fais des petits boulots, révise, dors, paie ton loyer. Trois diplômes : DCG, DSCG puis DEC, ceux du métier d\'expert-comptable.'],
     ['Le cabinet', 'Recrute : ton équipe gagne de l\'argent toute seule, même quand tu n\'es pas là (quelques heures au plus).'],
-    ['Fusionner', 'Tu repars de zéro avec un bonus définitif. C\'est utile quand tout devient trop lent.'],
+    ['Fusionner', 'Tu repars de zéro avec un bonus définitif. Un cabinet assez gros ouvre en plus un nouveau pays.'],
   ];
 
   // Le guidage s'arrête au DCG : ensuite, le joueur mène son aventure seul.

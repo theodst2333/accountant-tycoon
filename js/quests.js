@@ -1,6 +1,7 @@
 // Objectifs courts. Au cabinet, ils reviennent sans fin, toujours plus exigeants.
 (function (root) {
   const ENGINE = typeof module !== 'undefined' ? require('./engine.js') : root.ENGINE;
+  const CONTENT = typeof module !== 'undefined' ? require('./content-firm.js') : root.CONTENT;
   const VISIBLE = 3;
   const PAID_JOBS = ['babysitting', 'livreur', 'serveur', 'cours', 'saisie', 'declaration', 'bilan', 'mission'];
 
@@ -8,10 +9,12 @@
   const count = (ids) => (event) => (isTask(event, ids) ? 1 : 0);
   const ofType = (type) => (event) => (event.type === type ? 1 : 0);
   const earned = (event) => (isTask(event, PAID_JOBS) ? event.pay : 0);
+  const bought = (kind) => (event) => (event.type === 'buy' && event.kind === kind ? 1 : 0);
   const onSleep = (event) => isTask(event, ['dormir']);
   const onOtherActivity = (id) => (event) => event.type === 'task' && event.id !== id && event.id !== 'dormir';
 
   // chapters : parties de carrière concernées. Sans chapters : objectif du cabinet.
+  // fixed : le but ne double pas. left : ce qu'il reste à acheter.
   const QUESTS = [
     { id: 'jobs', chapters: [0], text: 'Termine 3 petits boulots', target: 3, reward: 30, gain: count(PAID_JOBS) },
     { id: 'study', chapters: [0], text: 'Révise 4 fois', target: 4, reward: 40, gain: count(['reviser']) },
@@ -31,16 +34,34 @@
     { id: 'recruit', text: 'Fais des recrutements', target: 10, seconds: 60, reward: 100, repeat: true, gain: ofType('hire') },
     { id: 'hands', text: 'Traite des dossiers à la main', target: 40, seconds: 45, reward: 100, repeat: true, gain: ofType('click') },
     { id: 'urgent', text: 'Encaisse des clients urgents', target: 2, seconds: 90, reward: 200, repeat: true, gain: ofType('client') },
+    { id: 'decide', text: 'Tranche des dilemmes', target: 3, seconds: 90, reward: 200, repeat: true, gain: ofType('dilemma') },
+    { id: 'clean', text: 'Choisis la voie honnête, sans écart', target: 3, seconds: 120, reward: 300, repeat: true,
+      gain: (e) => (e.type === 'dilemma' && e.honest ? 1 : 0), reset: (e) => e.type === 'dilemma' && !e.honest },
+    { id: 'placer', text: 'Lance des placements', target: 3, seconds: 60, reward: 200, repeat: true, gain: ofType('invest') },
+    { id: 'table', text: 'Joue au Casino du Canton', target: 3, seconds: 45, reward: 100, repeat: true, gain: ofType('casino') },
+    { id: 'sign', text: 'Signe un nouveau client', target: 1, seconds: 120, reward: 500, repeat: true, fixed: true,
+      gain: bought('clients'), left: (firm) => CONTENT.clients.length - firm.clients.length },
+    { id: 'furnish', text: 'Achète un objet de décoration', target: 1, seconds: 90, reward: 500, repeat: true, fixed: true,
+      gain: bought('decor'), left: (firm) => CONTENT.decor.length - firm.decor.length },
+    { id: 'conquer', text: 'Rachète un concurrent', target: 1, seconds: 150, reward: 1000, repeat: true, fixed: true,
+      gain: bought('rivals'), left: (firm) => CONTENT.rivals.length - firm.rivals.length },
+    { id: 'sprint', text: 'Recrute pendant une période à revenus doublés', target: 5, seconds: 120, reward: 300, repeat: true,
+      gain: (e) => (e.type === 'hire' && e.boosted ? 1 : 0) },
   ];
 
   const createQuests = () => ({ done: [], progress: {}, level: {} });
 
   function phaseQuests(game) {
-    return QUESTS.filter((q) => (game.firm ? !q.chapters : q.chapters?.includes(game.career.chapter)));
+    if (!game.firm) return QUESTS.filter((q) => q.chapters?.includes(game.career.chapter));
+    // Un objectif réussi passe en fin de file : on en voit toujours de nouveaux.
+    const level = (q) => game.quests.level[q.id] || 0;
+    return QUESTS.filter((q) => !q.chapters && (!q.left || q.left(game.firm) > 0))
+      .sort((a, b) => level(a) - level(b));
   }
 
   function describe(game, quest) {
-    const target = quest.target * 2 ** (game.quests.level[quest.id] || 0);
+    const level = game.quests.level[quest.id] || 0;
+    const target = quest.fixed ? quest.target : quest.target * 2 ** level;
     const progress = Math.min(target, game.quests.progress[quest.id] || 0);
     const income = game.firm ? ENGINE.incomePerSecond(game.firm) : 0;
     const reward = Math.round(Math.max(quest.reward, income * (quest.seconds || 0)));

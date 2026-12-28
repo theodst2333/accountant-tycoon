@@ -5,6 +5,7 @@
   const ENGINE = isNode ? require('./engine.js') : root.ENGINE;
 
   const DILEMMA_EVERY = 100;
+  const SEEN_KEPT = 30;
   const SEASON_EVERY = 240;
   const SEASON_SECONDS = 40;
   const AUDIT_RISK = 3;
@@ -35,9 +36,12 @@
 
   function pickDilemma(state, rng) {
     if (state.risk >= AUDIT_RISK) return 'audit';
-    const eligible = CONTENT.dilemmas.filter((d) => !d.client || state.clients.includes(d.client));
+    const eligible = CONTENT.dilemmas
+      .filter((d) => (!d.client || state.clients.includes(d.client)) && state.lifetime >= d.from);
     const fresh = eligible.filter((d) => !state.seen.includes(d.id));
-    const pool = fresh.length ? fresh : eligible;
+    // Tous vus : on reprend les plus anciens, jamais ceux qui viennent de passer.
+    const oldest = [...eligible].sort((a, b) => state.seen.indexOf(a.id) - state.seen.indexOf(b.id));
+    const pool = fresh.length ? fresh : oldest.slice(0, Math.ceil(oldest.length / 3));
     return pool[Math.floor(rng() * pool.length)].id;
   }
 
@@ -52,7 +56,7 @@
     if (next.seasonIn <= 0) next = { ...next, seasonIn: SEASON_EVERY, boostLeft: Math.max(next.boostLeft, SEASON_SECONDS) };
     if (!next.dilemmaId && next.dilemmaIn <= 0) {
       const dilemmaId = pickDilemma(next, rng);
-      next = { ...next, dilemmaId, dilemmaIn: DILEMMA_EVERY, seen: [...next.seen, dilemmaId].slice(-6) };
+      next = { ...next, dilemmaId, dilemmaIn: DILEMMA_EVERY, seen: [...next.seen, dilemmaId].slice(-SEEN_KEPT) };
     }
     return next;
   }

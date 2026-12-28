@@ -1,5 +1,5 @@
 (function (root) {
-  const SUFFIXES = ['', ' k', ' M', ' Md', ' Bn', ' Bd', ' Tn'];
+  const SUFFIXES = ['', ' k', ' M', ' Md', ' Bn', ' Bd', ' Tn', ' Td', ' Qa', ' Qd', ' Qi', ' Qid'];
   const byId = (id) => document.getElementById(id);
 
   function format(value) {

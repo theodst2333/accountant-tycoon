@@ -19,7 +19,7 @@
       generator,
       ...row(team, () => {
         set(ENGINE.hire(firm(), generator.id));
-        api.emit({ type: 'hire' });
+        api.emit({ type: 'hire', boosted: firm().boostLeft > 0 });
         FX.play('buy');
       }),
     }));
@@ -84,8 +84,9 @@
 
     function answer(index) {
       const dilemma = OFFICE.dilemmaOf(firm());
-      const { outcome } = dilemma.choices[index];
+      const { outcome, risk } = dilemma.choices[index];
       set(OFFICE.choose(firm(), index));
+      if (dilemma.id !== 'audit') api.emit({ type: 'dilemma', honest: !risk });
       api.persist();
       clearPopup();
       UI.toast(outcome);

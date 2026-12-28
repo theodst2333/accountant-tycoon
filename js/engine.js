@@ -18,7 +18,17 @@
     .filter((u) => u[kind] && state.upgrades.includes(u.id))
     .reduce((product, u) => product * u[kind], 1);
 
-  const globalMultiplier = (state) => multiplier(state, 'all') * (1 + state.prestige * DATA.PRESTIGE_BONUS)
+  // +5 % par point jusqu'à +100 %, puis +50 % à chaque doublement : la fusion reste utile sans s'emballer.
+  function prestigeBonus(points) {
+    const linear = 1 / DATA.PRESTIGE_BONUS;
+    if (points <= linear) return points * DATA.PRESTIGE_BONUS;
+    return 1 + Math.log2(points / linear) / 2;
+  }
+
+  // Ce qu'il faut avoir gagné depuis la dernière fusion pour ouvrir le pays suivant.
+  const countryGoal = (state) => DATA.PRESTIGE_UNIT * DATA.COUNTRY_GROWTH ** (state.merges || 0);
+
+  const globalMultiplier = (state) => multiplier(state, 'all') * (1 + prestigeBonus(state.prestige))
     * META.bonuses(state).all * (state.boostLeft > 0 ? 2 : 1);
 
   function generatorIncome(state, id) {
@@ -89,7 +99,7 @@
     const diplomas = state.upgrades.filter((id) => DATA.upgrades.some((u) => u.id === id && u.keep));
     return {
       ...createGame(), lifetime: state.lifetime, upgrades: diplomas, prestige: state.prestige + gain,
-      clients: state.clients || [], decor: state.decor || [], merges: (state.merges || 0) + 1,
+      clients: state.clients || [], decor: state.decor || [], merges: (state.merges || 0) + (state.run >= countryGoal(state) ? 1 : 0),
     };
   }
 
@@ -102,7 +112,7 @@
 
   const ENGINE = {
     createGame, generatorIncome, incomePerSecond, clickValue, click, advance, cost, hire,
-    buyUpgrade, rank, prestigeGain, merge, clientReward, claimClient,
+    buyUpgrade, rank, prestigeGain, prestigeBonus, countryGoal, merge, clientReward, claimClient,
   };
 
   if (typeof module !== 'undefined') module.exports = ENGINE;

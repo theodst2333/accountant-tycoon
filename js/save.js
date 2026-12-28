@@ -43,6 +43,7 @@
       rivals: knownOnly(raw.rivals, CONTENT.rivals),
       merges: Math.min(CONTENT.countries.length, count(raw.merges)),
       risk: count(raw.risk),
+      seen: Array.isArray(raw.seen) ? raw.seen.filter((id) => CONTENT.dilemmas.some((d) => d.id === id)).slice(-30) : [],
       // Un gain de casino resté en attente est versé au chargement.
       money: amount(raw.money) + amount(raw.pending),
       investments: cleanInvestments(raw.investments),
