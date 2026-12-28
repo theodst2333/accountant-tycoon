@@ -103,7 +103,8 @@
         UI.byId('popup').replaceChildren();
         UI.byId('goal').onclick = () => {
           const next = CAREER.graduate(career());
-          UI.toast(next.done ? 'DEC en poche. Ton cabinet ouvre !' : DATA.chapters[next.chapter].story);
+          const solo = next.chapter === 1 ? 'DCG en poche ! À partir de maintenant, tu mènes ton aventure.' : DATA.chapters[next.chapter].story;
+          UI.toast(next.done ? 'DEC en poche. Ton cabinet ouvre !' : solo);
           api.graduated(next);
         };
       },

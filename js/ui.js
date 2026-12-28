@@ -54,6 +54,8 @@
   const scratch = root.createScratchUI(api);
   const goals = root.createQuestUI(api);
   const risk = root.createRiskUI(api);
+  const guide = root.createGuideUI();
+  const tutorial = root.createTutorialUI({ game: () => game, showFirstTab: () => selectTab(0) });
 
   function persist() {
     if (resetting) return;
@@ -93,6 +95,8 @@
     const goalTab = UI.byId('tabs').children[mode.tabs.length];
     if (goalTab) goalTab.textContent = ready ? `Objectifs (${ready})` : 'Objectifs';
     scene?.show(mode.view(game));
+    tutorial.render(game);
+    guide.render(game, tutorial.active(game));
   }
 
   function advanceCareer(seconds) {
@@ -101,7 +105,8 @@
     const career = seconds > AWAY_SECONDS
       ? CAREER.away(before, seconds)
       : CAREER.tick(before, seconds, Math.random);
-    game = { ...game, career };
+    const calm = tutorial.active(game) ? { rentTimer: before.rentTimer, eventTimer: before.eventTimer } : {};
+    game = { ...game, career: { ...career, ...calm } };
     const earned = career.cash + career.savings - before.cash - before.savings;
     if (before.task && !career.task) {
       const pay = CAREER.payOf(before, before.task.id);
@@ -130,7 +135,8 @@
     const away = seconds > AWAY_SECONDS;
     const before = away ? { ...game.firm, boostLeft: 0 } : game.firm;
     const earned = ENGINE.advance(before, seconds);
-    game = { ...game, firm: away ? earned : OFFICE.tick(earned, seconds, Math.random) };
+    const quiet = away || tutorial.active(game);
+    game = { ...game, firm: quiet ? earned : OFFICE.tick(earned, seconds, Math.random) };
     if (!away && game.firm.seasonIn > before.seasonIn) UI.toast('Période fiscale : revenus doublés !');
     settleInvestments(seconds);
   }
@@ -160,14 +166,14 @@
     lastSeen = now;
     if (game.firm) advanceFirm(seconds);
     else advanceCareer(seconds);
-    mode.tick?.(Math.min(seconds, AWAY_SECONDS));
+    if (!tutorial.active(game)) mode.tick?.(Math.min(seconds, AWAY_SECONDS));
     celebrateRank();
     renderGift();
     render();
   }
 
   UI.byId('stage').addEventListener('pointerdown', (event) => {
-    if (event.target.closest('button, .event')) return;
+    if (event.target.closest('button, .event, .coach')) return;
     const area = UI.byId('stage').getBoundingClientRect();
     mode.tap(event.clientX - area.left, event.clientY - area.top);
   });
@@ -198,6 +204,7 @@
     if (!window.confirm('Effacer toute la partie ? C\'est définitif.')) return;
     resetting = true;
     localStorage.removeItem(KEY);
+    tutorial.reset();
     window.location.reload();
   });
 
