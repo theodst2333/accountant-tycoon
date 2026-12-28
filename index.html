@@ -16,6 +16,7 @@
           <p id="subline"></p>
         </div>
         <div class="hud-actions">
+          <button type="button" id="help" aria-label="Comment on joue ?">?</button>
           <button type="button" id="gift" aria-label="Cadeau du jour">🎁</button>
           <button type="button" id="sound"></button>
           <button type="button" id="reset" aria-label="Recommencer à zéro">↺</button>
@@ -23,6 +24,7 @@
       </div>
       <div id="bars"></div>
       <button type="button" id="goal"></button>
+      <p id="guide" role="status"></p>
     </header>
     <div class="stage" id="stage">
       <canvas id="scene" aria-label="Scène du jeu : touche pour travailler"></canvas>
@@ -46,6 +48,8 @@
   <script src="js/office.js"></script>
   <script src="js/risk.js"></script>
   <script src="js/save.js"></script>
+  <script src="js/tutorial.js"></script>
+  <script src="js/guide.js"></script>
   <script src="js/scene-kit.js"></script>
   <script src="js/sets.js"></script>
   <script src="js/scene.js"></script>
@@ -57,6 +61,8 @@
   <script src="js/ui-firm.js"></script>
   <script src="js/ui-scratch.js"></script>
   <script src="js/ui-risk.js"></script>
+  <script src="js/ui-tutorial.js"></script>
+  <script src="js/ui-guide.js"></script>
   <script src="js/ui.js"></script>
 </body>
 </html>
