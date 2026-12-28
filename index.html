@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accountant Tycoon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-top">
+        <div>
+          <p id="stage-title"></p>
+          <p id="money"></p>
+          <p id="subline"></p>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="gift" aria-label="Cadeau du jour">🎁</button>
+          <button type="button" id="sound"></button>
+          <button type="button" id="reset" aria-label="Recommencer à zéro">↺</button>
+        </div>
+      </div>
+      <div id="bars"></div>
+      <button type="button" id="goal"></button>
+    </header>
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-label="Scène du jeu : touche pour travailler"></canvas>
+      <div id="floats" aria-hidden="true"></div>
+      <div id="popup" role="status"></div>
+      <div id="toast" role="status"></div>
+    </div>
+    <nav id="tabs"></nav>
+    <section id="sheet"></section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/content-firm.js"></script>
+  <script src="js/events-data.js"></script>
+  <script src="js/meta.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/career-data.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/lottery.js"></script>
+  <script src="js/quests.js"></script>
+  <script src="js/office.js"></script>
+  <script src="js/risk.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/scene-kit.js"></script>
+  <script src="js/sets.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui-kit.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/ui-quests.js"></script>
+  <script src="js/ui-career.js"></script>
+  <script src="js/ui-collection.js"></script>
+  <script src="js/ui-firm.js"></script>
+  <script src="js/ui-scratch.js"></script>
+  <script src="js/ui-risk.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
