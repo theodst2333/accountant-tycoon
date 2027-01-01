@@ -172,3 +172,18 @@ nav .pointed::after, nav .spot::after { content: '👇'; left: 50%; top: -1.8rem
 #goal.pointed::after { content: '👈'; right: 4px; top: 4px; }
 @keyframes nudge { to { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .pointed::after, .spot::after { animation: none !important; } }
+
+.look { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+.look-panel { padding: 14px; border-radius: 20px 20px 0 0; background: #fff; box-shadow: 0 -8px 30px #0005; }
+.look-panel strong, .look-panel small { display: block; }
+.look-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.look-row span { width: 68px; font-size: 0.8rem; font-weight: 800; }
+.look .choice { padding: 7px 9px; border-radius: 10px; background: #eef3ff; font-size: 0.8rem; }
+.look .choice[aria-pressed="true"] { background: var(--gold); }
+.look .dot { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0003; }
+.look .dot[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--gold); }
+.look .row { justify-content: center; margin: 6px 0 0; }
+.hud-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+.hud-actions { flex-wrap: nowrap; gap: 4px; }
+.hud-actions button { width: 33px; height: 33px; }
