@@ -7,6 +7,7 @@
   const LOTTERY = isNode ? require('./lottery.js') : root.LOTTERY;
 
   const QUESTS = isNode ? require('./quests.js') : root.QUESTS;
+  const LOOK = isNode ? require('./look.js') : root.LOOK;
   const CONTENT = isNode ? require('./content-firm.js') : root.CONTENT;
   const META = isNode ? require('./meta.js') : root.META;
   const RISK = isNode ? require('./risk.js') : root.RISK;
@@ -98,11 +99,11 @@
   });
 
   const serialize = (game, now) => JSON.stringify({
-    savedAt: now, career: game.career, firm: game.firm, ticket: game.ticket, luck: game.luck, quests: game.quests, daily: game.daily,
+    savedAt: now, career: game.career, firm: game.firm, ticket: game.ticket, luck: game.luck, quests: game.quests, daily: game.daily, look: game.look,
   });
 
   const fresh = () => ({
-    career: CAREER.createCareer(), firm: null, ticket: null, luck: cleanLuck(), quests: cleanQuests(), daily: cleanDaily(), offlineSeconds: 0, earned: 0, corrupted: false,
+    career: CAREER.createCareer(), firm: null, ticket: null, luck: cleanLuck(), quests: cleanQuests(), daily: cleanDaily(), look: LOOK.defaultLook(), offlineSeconds: 0, earned: 0, corrupted: false,
   });
 
   function load(text, now) {
@@ -111,7 +112,7 @@
       const raw = JSON.parse(text);
       const offlineSeconds = Math.max(0, (now - amount(raw.savedAt)) / 1000);
       const career = cleanCareer(raw.career);
-      const extras = { ticket: cleanTicket(raw.ticket), luck: cleanLuck(raw.luck), quests: cleanQuests(raw.quests), daily: cleanDaily(raw.daily) };
+      const extras = { ticket: cleanTicket(raw.ticket), luck: cleanLuck(raw.luck), quests: cleanQuests(raw.quests), daily: cleanDaily(raw.daily), look: LOOK.cleanLook(raw.look) };
       if (!career.done) {
         const back = CAREER.away(career, offlineSeconds);
         return { ...extras, career: back, firm: null, offlineSeconds, earned: back.cash - career.cash, corrupted: false };

@@ -42,6 +42,7 @@
     let current = null;
     let key = '';
     let zoom = 1;
+    let previous = 0;
 
     function resize() {
       const { clientWidth: width, clientHeight: height } = canvas;
@@ -67,6 +68,8 @@
 
     function frame(time) {
       const t = time / 1000;
+      current?.update?.(Math.min(0.1, t - previous));
+      previous = t;
       current?.actors.forEach((actor, i) => MOTIONS[actor.kind](actor.node, actor.base, t + i * 0.7));
       renderer.render(scene, camera);
       root.requestAnimationFrame(frame);

@@ -174,9 +174,12 @@
 
   const TASK_SETS = { babysitting: sitting, livreur: street, serveur: cafe, cours: lesson };
 
+  // La chambre utilise les vrais modèles, avec les blocs en secours.
+  const home = (view) => root.BEDROOM3D?.build(view, bedroom) || bedroom(view);
+
   function build(view) {
     if (view.mode === 'firm') return firm(view);
-    if (view.activity === 'dormir' || view.chapter === 0) return (TASK_SETS[view.activity] || bedroom)(view);
+    if (view.activity === 'dormir' || view.chapter === 0) return (TASK_SETS[view.activity] || home)(view);
     return office(view);
   }
 

@@ -16,7 +16,7 @@
   }
 
   const loaded = SAVE.load(readSave(), Date.now());
-  let game = { career: loaded.career, firm: loaded.firm, ticket: loaded.ticket, luck: loaded.luck, quests: loaded.quests, daily: loaded.daily };
+  let game = { career: loaded.career, firm: loaded.firm, ticket: loaded.ticket, luck: loaded.luck, quests: loaded.quests, daily: loaded.daily, look: loaded.look };
   let lastSeen = Date.now();
   let resetting = false;
   let mode = null;
@@ -55,6 +55,7 @@
   const goals = root.createQuestUI(api);
   const risk = root.createRiskUI(api);
   const guide = root.createGuideUI();
+  root.createLookUI(api);
   const tutorial = root.createTutorialUI({ game: () => game, showFirstTab: () => selectTab(0) });
 
   function persist() {
@@ -94,7 +95,7 @@
     const ready = goals.render(game);
     const goalTab = UI.byId('tabs').children[mode.tabs.length];
     if (goalTab) goalTab.textContent = ready ? `Objectifs (${ready})` : 'Objectifs';
-    scene?.show(mode.view(game));
+    scene?.show({ ...mode.view(game), look: game.look });
     tutorial.render(game);
     guide.render(game, tutorial.active(game));
   }
