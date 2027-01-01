@@ -16,6 +16,7 @@
           <p id="subline"></p>
         </div>
         <div class="hud-actions">
+          <button type="button" id="look" aria-label="Ton apparence">👤</button>
           <button type="button" id="help" aria-label="Comment on joue ?">?</button>
           <button type="button" id="gift" aria-label="Cadeau du jour">🎁</button>
           <button type="button" id="sound"></button>
@@ -35,34 +36,49 @@
     <nav id="tabs"></nav>
     <section id="sheet"></section>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="js/content-firm.js"></script>
-  <script src="js/events-data.js"></script>
-  <script src="js/meta.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/career-data.js"></script>
-  <script src="js/career.js"></script>
-  <script src="js/lottery.js"></script>
-  <script src="js/quests.js"></script>
-  <script src="js/office.js"></script>
-  <script src="js/risk.js"></script>
-  <script src="js/save.js"></script>
-  <script src="js/tutorial.js"></script>
-  <script src="js/guide.js"></script>
-  <script src="js/scene-kit.js"></script>
-  <script src="js/sets.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/ui-kit.js"></script>
-  <script src="js/fx.js"></script>
-  <script src="js/ui-quests.js"></script>
-  <script src="js/ui-career.js"></script>
-  <script src="js/ui-collection.js"></script>
-  <script src="js/ui-firm.js"></script>
-  <script src="js/ui-scratch.js"></script>
-  <script src="js/ui-risk.js"></script>
-  <script src="js/ui-tutorial.js"></script>
-  <script src="js/ui-guide.js"></script>
-  <script src="js/ui.js"></script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <!-- Les modules et les scripts « defer » s'exécutent dans cet ordre. -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    window.THREE = THREE;
+    window.GLTFLoader = GLTFLoader;
+  </script>
+  <script defer src="js/content-firm.js"></script>
+  <script defer src="js/events-data.js"></script>
+  <script defer src="js/meta.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/career-data.js"></script>
+  <script defer src="js/career.js"></script>
+  <script defer src="js/lottery.js"></script>
+  <script defer src="js/quests.js"></script>
+  <script defer src="js/look.js"></script>
+  <script defer src="js/office.js"></script>
+  <script defer src="js/risk.js"></script>
+  <script defer src="js/save.js"></script>
+  <script defer src="js/tutorial.js"></script>
+  <script defer src="js/guide.js"></script>
+  <script defer src="js/scene-kit.js"></script>
+  <script defer src="js/bedroom3d.js"></script>
+  <script defer src="js/sets.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/ui-kit.js"></script>
+  <script defer src="js/fx.js"></script>
+  <script defer src="js/ui-quests.js"></script>
+  <script defer src="js/ui-career.js"></script>
+  <script defer src="js/ui-collection.js"></script>
+  <script defer src="js/ui-firm.js"></script>
+  <script defer src="js/ui-scratch.js"></script>
+  <script defer src="js/ui-risk.js"></script>
+  <script defer src="js/ui-tutorial.js"></script>
+  <script defer src="js/ui-guide.js"></script>
+  <script defer src="js/ui-look.js"></script>
+  <script defer src="js/ui.js"></script>
 </body>
 </html>
